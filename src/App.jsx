@@ -25,33 +25,20 @@ import {
   TerminalSquare,
   X,
 } from "lucide-react";
-import analysisDark from "../assets/analysis-dark.png";
 import analysisLight from "../assets/analysis-light.png";
-import advancedChartDark from "../assets/advanced-chart-dark.gif";
-import advancedChartLight from "../assets/advanced-chart-light.gif";
-import agentControlDark from "../assets/agent-control-dark.gif";
-import agentControlLight from "../assets/agent-control-light.gif";
-import applySnippetDark from "../assets/apply-snippet-dark.gif";
-import applySnippetLight from "../assets/apply-snippet-light.gif";
-import collectDark from "../assets/collect-dark.png";
+import agentAnalysisVideo from "../assets/代理分析.mp4";
+import analysisDemoVideo from "../assets/分析页.mp4";
 import collectLight from "../assets/collect-light.png";
-import collectShortcutDark from "../assets/collect-shortcut-dark.gif";
-import collectShortcutLight from "../assets/collect-shortcut-light.gif";
-import editorDark from "../assets/editor-dark.gif";
+import collectShortcutVideo from "../assets/快捷采集.mp4";
 import editorLight from "../assets/editor-light.gif";
-import comDark from "../assets/com-dark.png";
 import comLight from "../assets/com-light.png";
+import chartDetailsVideo from "../assets/数据详情.mp4";
 import icon from "../assets/icon.png";
-import logDark from "../assets/log-dark.png";
 import logLight from "../assets/log-light.png";
-import modelDark from "../assets/model-dark.png";
 import modelLight from "../assets/model-light.png";
-import regressionDark from "../assets/regression-dark.gif";
 import regressionLight from "../assets/regression-light.gif";
 import gpuiComponent from "../assets/gpui-component.svg";
-import gpuiComponentDark from "../assets/gpui-component-dark.svg";
 import rustLogo from "../assets/rust.svg";
-import rustLogoDark from "../assets/rust-dark.svg";
 import Header, { Arrow, ContactLink } from "./components/Header";
 
 const features = [
@@ -104,7 +91,7 @@ const showcaseData = {
     label: "数据采集",
     title: "从设备接入到 CSV 记录，实时看见变化。",
     text: "GT100 温度与 DL-EN1 位移在同一工作区实时刷新。定时采集、范围停留与 IO 触发覆盖不同实验节奏，开始记录后自动抑制系统休眠，并将结果持续写入 CSV。",
-    images: { light: collectLight, dark: collectDark },
+    screenshot: collectLight,
     color: "lime",
     facts: [
       ["GT100 + DL-EN1", "设备接入"],
@@ -116,7 +103,7 @@ const showcaseData = {
     label: "数据分析",
     title: "把原始 CSV 变成可追问的数据流。",
     text: "直接打开 CSV，在带行号的编辑器里用 MATLAB 风格语法完成数据选择、矩阵运算、聚合与 plot；变量可跨语句共享。执行历史自动保存，常用公式还能进入片段库，一键填入并执行。",
-    images: { light: analysisLight, dark: analysisDark },
+    screenshot: analysisLight,
     color: "blue",
     facts: [
       ["1000 条", "公式历史上限"],
@@ -128,7 +115,7 @@ const showcaseData = {
     label: "误差建模",
     title: "从测点关系到可验证的误差模型。",
     text: "从多文件导入与合并开始，串起 FCM/KMeans、Pearson/Spearman/灰色关联、多元回归、验证集评估和 GA 特征选择；模型参数可手动微调并重新验证。",
-    images: { light: modelLight, dark: modelDark },
+    screenshot: modelLight,
     color: "violet",
     facts: [
       ["FCM / KMeans", "聚类算法"],
@@ -140,7 +127,7 @@ const showcaseData = {
     label: "串口调试",
     title: "让每一帧 raw byte 都可见。",
     text: "HEX / ASCII 即时切换、8N1 串口参数、接收区节流、可折叠输出与发送历史，为设备联调保留足够的低层可见性。",
-    images: { light: comLight, dark: comDark },
+    screenshot: comLight,
     color: "orange",
     facts: [
       ["HEX ↔ ASCII", "收发模式"],
@@ -152,7 +139,7 @@ const showcaseData = {
     label: "日志查看",
     title: "让每条异常都带着上下文。",
     text: "实时日志与历史日志统一浏览：当前日志每 500ms 增量刷新，历史文件按需加载；DEBUG/INFO/WARN/ERROR 四级筛选、暂停滚动和虚拟列表让定位更快。",
-    images: { light: logLight, dark: logDark },
+    screenshot: logLight,
     color: "red",
     facts: [
       ["500 ms", "增量刷新"],
@@ -509,12 +496,12 @@ function ScreenshotFrame({ src, alt, onOpen }) {
   );
 }
 
-function ProductExplorer({ dark }) {
+function ProductExplorer() {
   const [page, setPage] = useState("collect");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const lightboxCloseRef = useRef(null);
   const data = showcaseData[page];
-  const screenshot = data.images[dark ? "dark" : "light"];
+  const screenshot = data.screenshot;
 
   useEffect(() => {
     if (!lightboxOpen) return undefined;
@@ -580,12 +567,11 @@ function ProductExplorer({ dark }) {
         </div>
         <div className="product-image-wrap">
           <div className="image-meta">
-            <span>{dark ? "DARK" : "LIGHT"} THEME</span>
             <span>2560 × 1600</span>
           </div>
           <ScreenshotFrame
             src={screenshot}
-            alt={`${data.label} TES ${dark ? "深色" : "浅色"}主题界面`}
+            alt={`TES ${data.label}界面`}
             onOpen={() => setLightboxOpen(true)}
           />
           <div className={`image-badge ${data.color}`}>
@@ -606,9 +592,7 @@ function ProductExplorer({ dark }) {
         >
           <div className="screenshot-lightbox-panel">
             <div className="screenshot-lightbox-bar">
-              <span>
-                {data.label} · {dark ? "DARK" : "LIGHT"} THEME
-              </span>
+              <span>{data.label}</span>
               <button
                 type="button"
                 ref={lightboxCloseRef}
@@ -629,18 +613,9 @@ function ProductExplorer({ dark }) {
 }
 
 function App() {
-  const [dark, setDark] = useState(true);
-  const heroScreenshot = dark ? collectDark : collectLight;
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-  }, [dark]);
-
   return (
     <>
-      <Header
-        dark={dark}
-        onToggleTheme={() => setDark((currentTheme) => !currentTheme)}
-      />
+      <Header />
       <main id="top">
         <section className="hero shell">
           <a className="pill" href="#product">
@@ -657,11 +632,11 @@ function App() {
           </p>
           <div className="tech-highlight hero-tech">
             <div className="tech-logos" aria-label="Rust 与 gpui-component">
-              <img className="tech-logo rust-logo" src={dark ? rustLogoDark : rustLogo} alt="Rust" />
+              <img className="tech-logo rust-logo" src={rustLogo} alt="Rust" />
               <span className="tech-plus" aria-hidden="true">+</span>
               <img
                 className="tech-logo gpui-logo"
-                src={dark ? gpuiComponentDark : gpuiComponent}
+                src={gpuiComponent}
                 alt="gpui-component"
               />
             </div>
@@ -687,8 +662,8 @@ function App() {
                 <small>原生桌面渲染</small>
               </span>
               <span>
-                <b>tesctl</b>
-                <small>终端控制能力</small>
+                <b>AI Agent</b>
+                <small>内置对话分析</small>
               </span>
             </div>
           </div>
@@ -711,7 +686,7 @@ function App() {
             </li>
             <li>
               <strong>终端控制</strong>
-              <span>tesctl · 自动化 · Agent</span>
+              <span>tesctl · 脚本自动化</span>
             </li>
             <li>
               <strong>跨平台</strong>
@@ -721,13 +696,13 @@ function App() {
           <div className="hero-window">
             <img
               className="hero-screenshot"
-              src={heroScreenshot}
-              alt={`${dark ? "深色" : "浅色"}主题下的 TES 数据采集页：GT100 温度与 DL-EN1 位移监控界面`}
+              src={collectLight}
+              alt="TES 数据采集页：GT100 温度与 DL-EN1 位移监控界面"
             />
             <div className="window-glow" />
           </div>
         </section>
-        <ProductExplorer dark={dark} />
+        <ProductExplorer />
         <section className="section shell" id="features">
           <div className="kicker">CAPABILITY MAP</div>
           <div className="section-title">
@@ -777,7 +752,7 @@ function App() {
           <div className="showcase-list">
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">01 / 05</span>
+                <span className="showcase-no">01 / 06</span>
                 <p className="showcase-label">采集 <FlowArrow /> 分析</p>
                 <h3>
                   先把数据采对，
@@ -793,20 +768,25 @@ function App() {
                   <span>录制自动防止系统休眠</span>
                   <span>快捷键与状态反馈，快速开始采集</span>
                   <span>sparkline 迷你趋势图，实时掌握变化</span>
-                  <span>CSV 可拖放、可监听、可导出</span>
+                  <span>查看数据摘要，将采集数据直接导入分析页</span>
                 </MiniList>
               </div>
               <figure>
-                <img
-                  src={dark ? collectShortcutDark : collectShortcutLight}
-                  alt="TES 数据采集快捷操作演示"
+                <video
+                  src={collectShortcutVideo}
+                  aria-label="TES 快捷采集演示"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
                 />
               </figure>
             </article>
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">02 / 05</span>
-                <p className="showcase-label">分析 <FlowArrow /> 建模</p>
+                <span className="showcase-no">02 / 06</span>
+                <p className="showcase-label">原始数据 <FlowArrow /> 建模数据</p>
                 <h3>
                   公式即数据流，
                   <br />
@@ -826,15 +806,20 @@ function App() {
                 </MiniList>
               </div>
               <figure className="reverse-accent">
-                <img
-                  src={dark ? applySnippetDark : applySnippetLight}
-                  alt="TES 数据分析页的公式片段库与执行说明演示"
+                <video
+                  src={analysisDemoVideo}
+                  aria-label="TES 数据分析页演示"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
                 />
               </figure>
             </article>
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">03 / 05</span>
+                <span className="showcase-no">03 / 06</span>
                 <p className="showcase-label">编辑 <FlowArrow /> 执行</p>
                 <h3>
                   公式随手写，
@@ -853,14 +838,14 @@ function App() {
               </div>
               <figure>
                 <img
-                  src={dark ? editorDark : editorLight}
+                  src={editorLight}
                   alt="TES 公式编辑器的多行输入、自动补全、语义高亮与实时诊断演示"
                 />
               </figure>
             </article>
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">04 / 05</span>
+                <span className="showcase-no">04 / 06</span>
                 <p className="showcase-label">探索 <FlowArrow /> 可视化</p>
                 <h3>
                   让每一条曲线，
@@ -872,18 +857,21 @@ function App() {
                   自动降采样与交互式图例帮助你在长序列中聚焦关键变化。
                 </p>
                 <MiniList>
-                  <span>相对值切换，快速对齐变化趋势</span>
-                  <span>平滑处理，降低噪声干扰</span>
-                  <span>缩放与图例控制，聚焦关键曲线</span>
-                  <span>自动降采样，长序列浏览依然流畅</span>
-                  <span>触控板手势，缩放平移更自然</span>
-                  <span>交互式图例，按需聚焦或隐藏曲线</span>
+                  <span>切换相对值对齐趋势，平滑处理减少噪声</span>
+                  <span>触控板缩放和平移，点击图例显示或隐藏曲线</span>
+                  <span>自动降采样，流畅浏览长序列</span>
+                  <span>标注关键数据点，将图表导出为图片</span>
                 </MiniList>
               </div>
               <figure>
-                <img
-                  src={dark ? advancedChartDark : advancedChartLight}
-                  alt="TES 交互式图表的缩放、平移、平滑与图例控制演示"
+                <video
+                  src={chartDetailsVideo}
+                  aria-label="TES 图表数据详情演示"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
                 />
               </figure>
             </article>
@@ -911,7 +899,7 @@ function App() {
               </div>
               <figure className="reverse-accent">
                 <img
-                  src={dark ? regressionDark : regressionLight}
+                  src={regressionLight}
                   alt="TES 误差建模页的聚类、线性回归、验证集评估与模型参数微调演示"
                 />
               </figure>
@@ -919,28 +907,31 @@ function App() {
             <article className="showcase shell">
               <div className="showcase-copy">
                 <span className="showcase-no">06 / 06</span>
-                <p className="showcase-label">分析 <FlowArrow /> 自动化</p>
+                <p className="showcase-label">AI Agent <FlowArrow /> 数据分析</p>
                 <h3>
-                  让实验流程，
+                  在对话中提出问题，
                   <br />
-                  也能在终端复现。
+                  让 AI Agent 分析数据。
                 </h3>
                 <p>
-                  tesctl 是脚本和 AI Agent 的终端入口。脚本可以串起连接设备、开始采样、打开 CSV、
-                  写入并执行公式、启动分析任务，再导出结果；长任务进度通过流式事件回传，
-                  UI、CI 和终端都能看到同一份状态。
+                  在 TES 内置的 AI 对话中描述分析目标，AI Agent 会调用应用工具完成分析。
                 </p>
                 <MiniList>
-                  <span>终端直接控制已运行的 TES，适合脚本、CI 与 AI Agent</span>
-                  <span>采集、分析、建模命令可以按实验流程组合</span>
-                  <span>GUI、CLI 与自动化脚本共享同一套业务流</span>
-                  <span>长任务流式回传，进度可观察且不阻塞交互</span>
+                  <span>用自然语言描述分析目标，直接在 TES 中发起任务</span>
+                  <span>查看实验数据，按问题选择需要分析的列</span>
+                  <span>执行分析并绘制图表，查看数据趋势和差异</span>
+                  <span>在同一对话中查看工具执行进度与分析结果</span>
                 </MiniList>
               </div>
               <figure>
-                <img
-                  src={dark ? agentControlDark : agentControlLight}
-                  alt="TES 通过 AI Agent 与 tesctl 控制实验流程的演示"
+                <video
+                  src={agentAnalysisVideo}
+                  aria-label="TES 内置 AI Agent 分析演示"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
                 />
               </figure>
             </article>

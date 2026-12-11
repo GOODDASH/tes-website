@@ -1,5 +1,5 @@
 import icon from "../../assets/icon.png";
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export const CONTACT_EMAIL = "outfromrest@gmail.com";
 
@@ -45,7 +45,7 @@ export function Arrow() {
   return <ArrowUpRight aria-hidden="true" />;
 }
 
-export default function Header({ dark, onToggleTheme }) {
+export default function Header() {
   return (
     <header className="site-header">
       <a className="brand" href="#top">
@@ -58,18 +58,7 @@ export default function Header({ dark, onToggleTheme }) {
         <a href="#features">能力</a>
         <a href="#engineering">工程</a>
       </nav>
-      <div className="nav-actions">
-        <ContactLink
-          className="header-contact"
-        />
-        <button
-          className="theme-toggle"
-          onClick={onToggleTheme}
-          aria-label="切换主题"
-        >
-          {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-        </button>
-      </div>
+      <ContactLink className="header-contact" />
     </header>
   );
 }

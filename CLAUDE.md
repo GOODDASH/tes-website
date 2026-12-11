@@ -26,8 +26,8 @@ Single-page marketing site, no router, no external state, no API calls. All cont
 **Entry & shell**
 - `index.html` — sets `lang="zh-CN"`, theme-color, loads Google Fonts (Inter + DM Mono) via `src/styles.css` import
 - `src/main.jsx` — React 19 `createRoot` with `StrictMode`
-- `src/App.jsx` — the entire page; holds theme state, command-panel state, global keybindings (`Cmd/Ctrl+K` opens, `Esc` closes), and composes every section in order
-- `src/styles.css` — CSS variables on `:root` + `:root[data-theme="dark"]` drive the light/dark palette. Includes three responsive breakpoints (1050 / 850 / 560) and a `prefers-reduced-motion` block.
+- `src/App.jsx` — the entire page; holds command-panel state, global keybindings (`Cmd/Ctrl+K` opens, `Esc` closes), and composes every section in order
+- `src/styles.css` — CSS variables on `:root` drive the light palette. Includes three responsive breakpoints (1050 / 850 / 560) and a `prefers-reduced-motion` block.
 
 **Components**
 - `src/components/Header.jsx` — sticky top nav. Also exports the `Arrow` (↗) helper used in several CTAs across `App.jsx`.
@@ -38,11 +38,8 @@ Anchored sections: `#top` (hero) → `#product` → `#features` → `#workflow` 
 
 **The "product tour" is the only interactive feature.** `ProductExplorer` (in `App.jsx`) holds `useState("collect")` and swaps between five mocked page screenshots (`collect` / `analysis` / `model` / `com` / `log`) driven by the `showcaseData` object. Internal helpers — `WindowChrome` (window chrome + activity bar + sidebar mock), `DemoContent` (per-page fake UI), `Chart` (inline SVG line chart) — render the visual mock for the selected page. There is **no real data flow**; this is purely decorative.
 
-**Theming**
-`App` owns a `dark` boolean and writes `document.documentElement.dataset.theme` to swap the CSS palette. State lives in React only — there is no `localStorage`, so the theme resets on reload.
-
 **Assets**
-`assets/icon.png`, `assets/collect-light.png`, `assets/analysis-dark.png` are imported as ES modules (e.g. `import icon from "../assets/icon.png"`), so Vite fingerprints them and rewrites paths at build time.
+`assets/icon.png`, `assets/collect-light.png`, `assets/analysis-light.png` are imported as ES modules (e.g. `import icon from "../assets/icon.png"`), so Vite fingerprints them and rewrites paths at build time.
 
 ## Conventions
 

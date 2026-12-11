@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap");
 
 :root {
+  color-scheme: only light;
   --bg: #f5f7f8;
   --surface: #fff;
   --surface-2: #edf1f4;
@@ -11,18 +12,6 @@
   --accent-ink: #07151b;
   --shadow: 0 24px 80px rgba(32, 54, 68, 0.14);
   --code: #10130d;
-}
-:root[data-theme="dark"] {
-  --bg: #0b0e14;
-  --surface: #11151d;
-  --surface-2: #171c25;
-  --ink: #edf1f6;
-  --muted: #8d97a6;
-  --line: #29303b;
-  --accent: #55c5e8;
-  --accent-ink: #061218;
-  --shadow: 0 28px 100px rgba(0, 0, 0, 0.52);
-  --code: #0a0c09;
 }
 * {
   box-sizing: border-box;
@@ -38,9 +27,6 @@ body {
   color: var(--ink);
   font-family: Inter, "Microsoft YaHei", sans-serif;
   line-height: 1.55;
-  transition:
-    background 0.25s,
-    color 0.25s;
 }
 main#top {
   display: flex;
@@ -127,12 +113,6 @@ input:focus-visible {
 .site-header nav a:hover {
   color: var(--ink);
 }
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-left: auto;
-}
 .header-contact,
 .footer-contact {
   color: var(--muted);
@@ -168,25 +148,13 @@ input:focus-visible {
   transform: translate(-50%, 0);
 }
 .header-contact {
+  margin-left: auto;
   font-size: 11px;
   white-space: nowrap;
 }
 .header-contact:hover,
 .footer-contact:hover {
   color: var(--ink);
-}
-.theme-toggle {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-}
-.theme-toggle .lucide {
-  width: 16px;
-  height: 16px;
 }
 .hero {
   padding-top: 96px;
@@ -1262,7 +1230,8 @@ h1 em,
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   filter: blur(50px);
 }
-.showcase figure img {
+.showcase figure img,
+.showcase figure video {
   width: 100%;
   border-radius: 7px;
   aspect-ratio: 16/10;

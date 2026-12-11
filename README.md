@@ -2,6 +2,8 @@
 
 TES 产品官网，使用 React 与 Vite 构建，通过 GitHub Pages 发布。
 
+推送版本标签时，GitHub Actions 会构建并发布网站。
+
 ## 本地预览
 
 ```bash
