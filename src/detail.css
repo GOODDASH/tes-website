@@ -1,0 +1,65 @@
+.detail-page {
+  padding-block: clamp(48px, 8vw, 96px);
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.detail-back:hover {
+  color: var(--ink);
+}
+
+.detail-page h1 {
+  margin: 24px 0 32px;
+  font-size: clamp(44px, 7vw, 82px);
+  letter-spacing: -0.05em;
+}
+
+.detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.detail-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.detail-nav .accent-label {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.detail-nav a:hover,
+.detail-nav a[aria-current="page"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.detail-content {
+  padding: clamp(24px, 5vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.detail-content h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.detail-content p {
+  margin: 0;
+  color: var(--muted);
+}

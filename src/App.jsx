@@ -16,6 +16,7 @@ import {
   List,
   Maximize2,
   Minus,
+  MessageSquare,
   Network,
   Play,
   RadioTower,
@@ -40,6 +41,7 @@ import regressionLight from "../assets/regression-light.gif";
 import gpuiComponent from "../assets/gpui-component.svg";
 import rustLogo from "../assets/rust.svg";
 import Header, { Arrow, ContactLink } from "./components/Header";
+import { detailPages } from "./detailPages";
 
 const features = [
   {
@@ -52,16 +54,16 @@ const features = [
   {
     icon: Braces,
     number: "02",
-    title: "探索式公式分析",
-    text: "围绕 CSV 编写接近 MATLAB 的多语句公式，用 data(行, 列) 完成选择、矩阵运算与赋值；编辑器实时诊断错误，分析结果可追溯、可收藏、可复用。",
-    tags: ["MATLAB 风格", "矩阵与切片", "历史/收藏"],
+    title: "公式脚本与批量处理",
+    text: "用 MATLAB 风格脚本筛选、计算和变换数据。调试好脚本后，可对多个 CSV 应用同一套处理步骤，并批量导出结果。",
+    tags: ["MATLAB 风格", "条件与循环", "批量导出"],
   },
   {
     icon: Network,
     number: "03",
     title: "误差建模流水线",
-    text: "从 FCM/KMeans 聚类、相关性分析到多元回归与 GA 特征选择；支持导入独立验证数据，并手动微调模型参数后重新验证。",
-    tags: ["FCM/KMeans", "独立验证集", "参数微调"],
+    text: "从聚类、相关性分析和测点筛选，到线性回归、Ridge 与 Lasso。支持自动搜索正则化强度、独立验证和模型结果导出。",
+    tags: ["Ridge / Lasso", "网格搜索", "独立验证集"],
   },
   {
     icon: BarChart3,
@@ -71,18 +73,18 @@ const features = [
     tags: ["Canvas", "缩放/平移", "相对值"],
   },
   {
-    icon: TerminalSquare,
+    icon: MessageSquare,
     number: "05",
-    title: "tesctl 命令行",
-    text: "tesctl 不只是页面切换工具：它把采集、分析与建模流程暴露给脚本、CI 和 AI Agent，让终端可以直接控制已运行的 TES。",
-    tags: ["CLI", "Script / CI", "AI Agent"],
+    title: "内置 AI Agent",
+    text: "在 TES 中用自然语言发起任务，让 Agent 协助分析原始数据、编辑处理脚本和比较建模结果。外部 Agent 和自动化脚本也可通过 tesctl 调用 TES。",
+    tags: ["对话操作", "脚本编辑", "模型对比"],
   },
   {
     icon: LayoutDashboard,
     number: "06",
-    title: "跨平台工程体验",
-    text: "单实例锁、流式 IPC、主题、缩放、快捷键与通知系统组成一致的桌面外壳，跨页面保留稳定的操作习惯。",
-    tags: ["tesctl 控制", "主题/缩放", "快捷键"],
+    title: "跨平台桌面体验",
+    text: "在 Windows、macOS 和 Linux 上使用相同的工作台，可按实验环境切换主题、调整界面缩放，并用快捷键完成常用操作。",
+    tags: ["Windows / macOS / Linux", "主题/缩放", "快捷键"],
   },
 ];
 
@@ -101,12 +103,12 @@ const showcaseData = {
   },
   analysis: {
     label: "数据分析",
-    title: "把原始 CSV 变成可追问的数据流。",
-    text: "直接打开 CSV，在带行号的编辑器里用 MATLAB 风格语法完成数据选择、矩阵运算、聚合与 plot；变量可跨语句共享。执行历史自动保存，常用公式还能进入片段库，一键填入并执行。",
+    title: "一份处理脚本，复用到多份 CSV。",
+    text: "用 MATLAB 风格脚本筛选、计算和转换数据，再用 plot 在独立图窗查看结果。可将同一份脚本批量应用到多个 CSV，并将处理结果导出到指定目录。",
     screenshot: analysisLight,
     color: "blue",
     facts: [
-      ["1000 条", "公式历史上限"],
+      ["批量处理", "多文件执行与导出"],
       ["MATLAB 风格", "公式语法"],
     ],
     badge: "FORMULA · READY",
@@ -114,12 +116,12 @@ const showcaseData = {
   model: {
     label: "误差建模",
     title: "从测点关系到可验证的误差模型。",
-    text: "从多文件导入与合并开始，串起 FCM/KMeans、Pearson/Spearman/灰色关联、多元回归、验证集评估和 GA 特征选择；模型参数可手动微调并重新验证。",
+    text: "从多文件导入、聚类、相关性分析和 GA 测点筛选，到多元线性回归、Ridge 与 Lasso。可通过网格搜索自动选择正则化强度，用独立数据验证模型，并导出模型参数及拟合、验证指标。",
     screenshot: modelLight,
     color: "violet",
     facts: [
-      ["FCM / KMeans", "聚类算法"],
-      ["GA + CV", "测点优化"],
+      ["Ridge / Lasso", "正则化回归"],
+      ["网格搜索", "自动选择正则化强度"],
     ],
     badge: "MODEL · OPTIMIZED",
   },
@@ -564,6 +566,11 @@ function ProductExplorer() {
               </span>
             ))}
           </div>
+          {detailPages[page] && (
+            <a className="product-detail-link" href={`./${page}/`}>
+              查看{detailPages[page].title}功能 <ArrowRight aria-hidden="true" />
+            </a>
+          )}
         </div>
         <div className="product-image-wrap">
           <div className="image-meta">
@@ -627,8 +634,7 @@ function App() {
             <em>真正产生洞见</em>
           </h1>
           <p className="hero-copy">
-            TES
-            是面向温度与误差测量的一体化热误差实验工作台：从数据采集、到数据处理、数据分析可视化与误差建模，都在一个高性能桌面应用中完成。
+            TES（Thermal Error System）是面向温度与位移测量的热误差实验工作台，覆盖数据采集、处理、可视化和误差建模。内置 AI Agent，几乎所有实验操作都可通过自然语言对话完成。
           </p>
           <div className="tech-highlight hero-tech">
             <div className="tech-logos" aria-label="Rust 与 gpui-component">
@@ -663,7 +669,7 @@ function App() {
               </span>
               <span>
                 <b>AI Agent</b>
-                <small>内置对话分析</small>
+                <small>自然语言操控</small>
               </span>
             </div>
           </div>
@@ -685,8 +691,8 @@ function App() {
               <span>界面刷新</span>
             </li>
             <li>
-              <strong>终端控制</strong>
-              <span>tesctl · 脚本自动化</span>
+              <strong>内置 AI Agent</strong>
+              <span>从数据处理到模型对比</span>
             </li>
             <li>
               <strong>跨平台</strong>
@@ -712,7 +718,7 @@ function App() {
               都在这里。
             </h2>
             <p>
-              一套共享的界面外壳，五个各司其职的工作页面，再由同一套公式引擎、图表栈、算法库与 CLI 接口贯穿其中。
+              从接入设备、处理 CSV 到验证误差模型，都能在 TES 中完成。内置 AI Agent 可按实验目标调用工作台里的工具。
             </p>
           </div>
           <div className="feature-grid">
@@ -766,6 +772,7 @@ function App() {
                 <MiniList>
                   <span>三种采样模式：定时 / 范围 / IO</span>
                   <span>录制自动防止系统休眠</span>
+                  <span>可开启温度数值背景色，一眼找出温度较高的传感器通道</span>
                   <span>快捷键与状态反馈，快速开始采集</span>
                   <span>sparkline 迷你趋势图，实时掌握变化</span>
                   <span>查看数据摘要，将采集数据直接导入分析页</span>
@@ -793,15 +800,12 @@ function App() {
                   图表即反馈。
                 </h3>
                 <p>
-                  用 data(行, 列) 选择和修改数据，变量跨语句共享，plot 即时开新 Tab。历史面板记录每次执行，支持搜索、
-                  成功/失败筛选、填入、复制与收藏；常用公式保存到片段库后，可按分类和标签管理，
-                  预览内容并一键填入执行。
+                  用 <code>data(行, 列)</code> 选择和修改数据，通过 <code>plot</code> 在独立图窗查看曲线。调试好处理脚本后，可以将它批量应用到多个 CSV，并把结果批量导出到指定目录。
                 </p>
                 <MiniList>
                   <span>MATLAB 风格索引、矩阵运算与逻辑筛选</span>
-                  <span>最多 1000 条执行历史，可搜索与按结果筛选</span>
-                  <span>历史条目支持填入、复制、收藏与保存为片段</span>
-                  <span>片段库支持分类、标签、预览与一键填入执行</span>
+                  <span>按关键字或执行结果查找历史，复用运行过的代码</span>
+                  <span>将常用处理脚本保存为片段，按分类和标签管理</span>
                   <span>20 步撤销栈，随时回到原始数据</span>
                 </MiniList>
               </div>
@@ -827,13 +831,12 @@ function App() {
                   思路不被打断。
                 </h3>
                 <p>
-                  应用内置接近 MATLAB 语法的公式编辑器，支持多行公式、矩阵与切片运算、变量跨语句共享、智能补全、语义高亮与实时诊断；
-                  从输入、执行到结果查看都在同一工作台完成，提供 IDE 级的公式编辑体验。
+                  内置编辑器支持 MATLAB 风格的多行脚本，可用 <code>if</code> 分支和 <code>for</code>、<code>while</code> 循环编排处理步骤。支持矩阵与逐元素运算、逻辑索引、切片赋值和线性方程组求解，部分内置函数还可一次返回多个结果。
                 </p>
                 <MiniList>
-                  <span>智能补全：变量、函数与列名随写随提示</span>
-                  <span>实时诊断输入错误，并精确标记对应位置</span>
-                  <span>快捷操作与即时反馈，输入即可执行并查看结果</span>
+                  <span>内置聚合统计、差分、归一化和移动平滑函数</span>
+                  <span>智能补全变量、函数与列名，并提供语义高亮</span>
+                  <span>实时诊断输入错误，标记对应位置</span>
                 </MiniList>
               </div>
               <figure>
@@ -885,16 +888,14 @@ function App() {
                   再建立模型。
                 </h3>
                 <p>
-                  误差建模从测点关系开始：用 FCM/KMeans 识别行为相近的通道，
-                  用 Pearson、Spearman 和灰色关联找到与误差最相关的特征，再以多元线性回归拟合模型；
-                  导入独立验证数据评估泛化表现，还可手动微调截距与各项系数并重新验证。
+                  用 FCM/KMeans 聚类和 Pearson、Spearman、灰色关联分析筛选测点，再选择多元线性回归、Ridge 或 Lasso 拟合模型。对 Ridge 和 Lasso，可通过网格搜索自动选择正则化强度 λ。
                 </p>
                 <MiniList>
                   <span>FCM / KMeans 按通道行为识别测点组</span>
                   <span>Pearson / Spearman / 灰色关联筛选相关特征</span>
-                  <span>聚类摘要与相关性详情，在同一视图连续追踪</span>
                   <span>在独立验证数据集上查看预测值、实际值、残差与误差指标</span>
                   <span>手动微调模型参数，并立即用验证数据重新检验</span>
+                  <span>导出模型参数及拟合、验证指标</span>
                 </MiniList>
               </div>
               <figure className="reverse-accent">
@@ -907,20 +908,19 @@ function App() {
             <article className="showcase shell">
               <div className="showcase-copy">
                 <span className="showcase-no">06 / 06</span>
-                <p className="showcase-label">AI Agent <FlowArrow /> 数据分析</p>
+                <p className="showcase-label">内置 AI Agent</p>
                 <h3>
-                  在对话中提出问题，
+                  说出实验目标，
                   <br />
-                  让 AI Agent 分析数据。
+                  让 AI Agent 协助操作。
                 </h3>
                 <p>
-                  在 TES 内置的 AI 对话中描述分析目标，AI Agent 会调用应用工具完成分析。
+                  在 TES 中用自然语言发起任务。AI Agent 可调用应用工具，在对话中反馈执行进度与结果。
                 </p>
                 <MiniList>
-                  <span>用自然语言描述分析目标，直接在 TES 中发起任务</span>
-                  <span>查看实验数据，按问题选择需要分析的列</span>
-                  <span>执行分析并绘制图表，查看数据趋势和差异</span>
-                  <span>在同一对话中查看工具执行进度与分析结果</span>
+                  <span>分析原始数据，按问题选取测量列并绘图查看趋势</span>
+                  <span>编写和修改数据处理脚本，协助完成清洗和转换</span>
+                  <span>解读和比较建模结果，整理拟合与验证指标的差异</span>
                 </MiniList>
               </div>
               <figure>
@@ -937,49 +937,6 @@ function App() {
             </article>
           </div>
         </section>
-        <section className="engineering shell" id="engineering">
-          <div className="engineering-head">
-            <div>
-              <div className="kicker">ENGINEERED FOR THE FIELD</div>
-              <h2>
-                桌面级体验，
-                <br />
-                <em>现场级可靠性。</em>
-              </h2>
-            </div>
-            <p>
-              TES 的复杂度藏在一致的工程约束之后：阻塞 I/O 由后台线程处理，协议层校验输入，长任务通过流式事件保持可观察，设备采集与分析过程不必牺牲桌面交互。
-            </p>
-          </div>
-          <div className="engineering-grid">
-            <article>
-              <span>01</span>
-              <h3>共享 UI 外壳</h3>
-              <p>
-                TitleBar、Activity Bar、StatusBar、通知、主题和缩放在五个页面之间保持一致；侧边栏、快捷键与状态反馈形成统一工作习惯。
-              </p>
-              <div className="code-chip">
-                BasePage · SettingArea · NotificationService
-              </div>
-            </article>
-            <article>
-              <span>02</span>
-              <h3>非阻塞长任务</h3>
-              <p>
-                GA、ConnectAll 等长任务与二次启动转发不占用主线程；客户端中途断开时，后台工作仍可继续并留下日志。
-              </p>
-              <div className="code-chip">WireSink::progress · try_send</div>
-            </article>
-            <article>
-              <span>03</span>
-              <h3>tesctl 终端控制</h3>
-              <p>
-                Unix Domain Socket 与 Windows Named Pipe 上的行分隔 JSON 协议 + 单实例锁，让脚本、CI 和 AI Agent 与 UI 共享同一份 TES 状态，长任务以流式事件即时回写进度。
-              </p>
-              <div className="code-chip">terminal · stream · ui-shared</div>
-            </article>
-          </div>
-        </section>
         <section className="closing shell" id="about">
           <div>
             <div className="kicker">TEMPERATURE · DISPLACEMENT · INSIGHT</div>
@@ -989,7 +946,7 @@ function App() {
               而不是整理数据。
             </h2>
             <p>
-              使用 Rust、GPUI 与 gpui-component 构建，TES 将设备采集、CSV 分析、图表探索、误差建模与 tesctl 自动化连成一条可复用的实验工作流；脚本和 AI Agent 也能通过终端直接参与其中。
+              在 TES 中采集温度与位移、批量处理 CSV，再拟合和验证热误差模型。需要分析数据、调整处理脚本或比较模型时，可以直接在工作台里向 AI Agent 交代任务。
             </p>
           </div>
           <img src={icon} alt="TES" />
@@ -1004,7 +961,7 @@ function App() {
         <ContactLink
           className="footer-contact"
         />
-        <span>© 2026 TES · v0.6.0</span>
+        <span>© 2026 TES · v0.12.0</span>
       </footer>
     </>
   );
