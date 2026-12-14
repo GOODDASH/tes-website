@@ -957,7 +957,6 @@ function App() {
           <img src={icon} alt="" />
           <span>TES</span>
         </a>
-        <p>Temperature · Displacement · Insight</p>
         <ContactLink
           className="footer-contact"
         />
