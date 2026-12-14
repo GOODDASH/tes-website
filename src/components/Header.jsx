@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { detailPages } from "../detailPages";
 
-export const CONTACT_EMAIL = "outfromrest@gmail.com";
+const CONTACT_EMAIL = "outfromrest@gmail.com";
 
 async function copyEmail() {
   if (navigator.clipboard?.writeText) {

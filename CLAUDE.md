@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-The **public marketing website for TES** (温度与位移测量工作台), built with React 19 + Vite 7. It is **not** the TES desktop application itself — the desktop app is a separate Rust/GPUI project. Keep this repository limited to public-facing marketing copy and assets; do not add internal source architecture or implementation documentation.
+The **public marketing website for TES** (温度与位移测量工作台), built with React and Vite. Keep this repository limited to public-facing marketing copy and assets.
 
 ## Commands
 
@@ -21,22 +21,22 @@ Build output is `dist/` (gitignored). Deployment is GitHub Pages — `vite.confi
 
 ## Architecture
 
-Single-page marketing site, no router, no external state, no API calls. All content is hard-coded in source.
+Vite builds the landing page and three feature detail pages from four HTML entries. Content is defined in source.
 
 **Entry & shell**
 - `index.html` — sets `lang="zh-CN"`, theme-color, loads Google Fonts (Inter + DM Mono) via `src/styles.css` import
 - `src/main.jsx` — React 19 `createRoot` with `StrictMode`
-- `src/App.jsx` — the entire page; holds command-panel state, global keybindings (`Cmd/Ctrl+K` opens, `Esc` closes), and composes every section in order
+- `src/App.jsx` — landing page sections and the interactive product tour
+- `src/detail.jsx` — shared entry for `collect/`, `analysis/`, and `model/`; uses the page key from each HTML entry and the metadata in `src/detailPages.js`
 - `src/styles.css` — CSS variables on `:root` drive the light palette. Includes three responsive breakpoints (1050 / 850 / 560) and a `prefers-reduced-motion` block.
 
 **Components**
-- `src/components/Header.jsx` — sticky top nav. Also exports the `Arrow` (↗) helper used in several CTAs across `App.jsx`.
-- `src/components/CommandPanel.jsx` — modal command palette (currently static suggestions, no real command execution).
+- `src/components/Header.jsx` — sticky navigation with a collapsible mobile menu, plus the shared `Arrow` and `ContactLink` components.
 
 **Section structure (all in `App.jsx`)**
-Anchored sections: `#top` (hero) → `#product` → `#features` → `#workflow` → `#engineering` → `#about`. In-page navigation uses `<a href="#…">` and `html { scroll-behavior: smooth }`.
+Anchored sections in visual order are `#top` (hero), `#product`, `#workflow`, `#features`, and `#about`. In-page navigation uses `<a href="#…">`.
 
-**The "product tour" is the only interactive feature.** `ProductExplorer` (in `App.jsx`) holds `useState("collect")` and swaps between five mocked page screenshots (`collect` / `analysis` / `model` / `com` / `log`) driven by the `showcaseData` object. Internal helpers — `WindowChrome` (window chrome + activity bar + sidebar mock), `DemoContent` (per-page fake UI), `Chart` (inline SVG line chart) — render the visual mock for the selected page. There is **no real data flow**; this is purely decorative.
+`ProductExplorer` uses `showcaseData` for the five tabs and their screenshots. `ScreenshotFrame` shows a loading placeholder, and clicking the screenshot opens a larger preview.
 
 **Assets**
 `assets/icon.png`, `assets/collect-light.png`, `assets/analysis-light.png` are imported as ES modules (e.g. `import icon from "../assets/icon.png"`), so Vite fingerprints them and rewrites paths at build time.
@@ -44,6 +44,5 @@ Anchored sections: `#top` (hero) → `#product` → `#features` → `#workflow` 
 ## Conventions
 
 - Language is Simplified Chinese throughout copy, comments, and identifiers (kicker labels like `数据采集`, section names like `engineering-head`). Keep new copy consistent.
-- The single accent color (lime `#d7ff35`) and `--ink` / `--muted` / `--line` tokens drive most styling — prefer extending the CSS variables over introducing new colors.
-- `WindowChrome` / `DemoContent` / `Chart` are local to `App.jsx` on purpose; do not move them into `src/components/` unless the file grows meaningfully.
+- The `--accent`, `--ink`, `--muted`, and `--line` tokens drive most styling.
 - When updating feature copy, terminology, or numbers (page count, FPS, crate count, version, etc.), cross-check against the private TES application repository without copying internal source architecture into this public repository.
