@@ -1,0 +1,56 @@
+.analysis-detail .collect-section > p {
+  max-width: 47em;
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.analysis-detail .collect-section > h3 {
+  margin: 28px 0 12px;
+  font-size: 20px;
+}
+
+.analysis-detail code {
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.analysis-screenshot {
+  margin: 0;
+  padding: clamp(10px, 1.6vw, 16px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.analysis-detail .collect-section > .analysis-screenshot + :is(p, .collect-grid) {
+  margin-top: var(--collect-gap);
+}
+
+.analysis-screenshot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.analysis-panel-grid .analysis-screenshot {
+  container-type: inline-size;
+}
+
+.analysis-panel-grid img {
+  width: auto;
+  height: min(240px, 43cqi);
+  object-fit: contain;
+}
+
+.analysis-screenshot figcaption {
+  padding: 8px 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}

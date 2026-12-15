@@ -2,12 +2,22 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowLeft } from "lucide-react";
 import Header from "./components/Header";
+import AnalysisDetail from "./components/AnalysisDetail";
+import CollectDetail from "./components/CollectDetail";
+import ModelDetail from "./components/ModelDetail";
 import { detailPages } from "./detailPages";
 import "./styles.css";
 import "./detail.css";
 
+const detailComponents = {
+  collect: CollectDetail,
+  analysis: AnalysisDetail,
+  model: ModelDetail,
+};
+
 function DetailPage({ pageKey }) {
   const page = detailPages[pageKey];
+  const Content = detailComponents[pageKey];
 
   return (
     <>
@@ -24,10 +34,14 @@ function DetailPage({ pageKey }) {
             </a>
           ))}
         </nav>
-        <section className="detail-content" aria-labelledby="detail-heading">
-          <h2 id="detail-heading">功能说明</h2>
-          <p>详细内容待补充。</p>
-        </section>
+        {Content ? (
+          <Content />
+        ) : (
+          <section className="detail-content" aria-labelledby="detail-heading">
+            <h2 id="detail-heading">功能说明</h2>
+            <p>详细内容待补充。</p>
+          </section>
+        )}
       </main>
     </>
   );

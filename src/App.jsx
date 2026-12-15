@@ -81,7 +81,7 @@ const showcaseData = {
     screenshot: collectLight,
     color: "lime",
     facts: [
-      ["Saprkline", "迷你趋势图"],
+      ["Sparkline", "迷你趋势图"],
       ["3 种", "采样模式"],
     ],
     badge: "LIVE · GT100 + DL-EN1",
