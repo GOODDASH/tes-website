@@ -447,6 +447,7 @@ h1 em,
 }
 .product-image-wrap {
   grid-area: image;
+  align-self: center;
   position: relative;
   padding: 0;
   border: 1px solid var(--line);
@@ -858,7 +859,7 @@ h1 em,
 }
 .tech-highlight {
   display: grid;
-  grid-template-columns: 176px minmax(0, 1fr) auto;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
   gap: 30px;
   margin-top: 58px;

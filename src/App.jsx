@@ -1,45 +1,30 @@
 import { Children, cloneElement, useEffect, useRef, useState } from "react";
 import {
-  Activity,
-  ArrowDown,
   ArrowRight,
-  ArrowUp,
   ArrowUpRight,
   BarChart3,
   Braces,
   Check,
-  ChevronDown,
-  Circle,
-  FileText,
-  FunctionSquare,
   LayoutDashboard,
-  List,
   Maximize2,
-  Minus,
   MessageSquare,
   Network,
-  Play,
   RadioTower,
-  RefreshCw,
-  Search,
-  Square,
-  TerminalSquare,
-  X,
 } from "lucide-react";
 import analysisLight from "../assets/analysis-light.png";
-import agentAnalysisVideo from "../assets/代理分析.mp4";
-import analysisDemoVideo from "../assets/分析页.mp4";
+import agentAnalysisVideo from "../assets/agent-side.mp4";
+import analysisDemoVideo from "../assets/analysis-page.mp4";
+import modelDemoVideo from "../assets/model-page.mp4";
 import collectLight from "../assets/collect-light.png";
-import collectShortcutVideo from "../assets/快捷采集.mp4";
-import editorLight from "../assets/editor-light.gif";
+import collectShortcutVideo from "../assets/collect-page.mp4";
 import comLight from "../assets/com-light.png";
-import chartDetailsVideo from "../assets/数据详情.mp4";
+import chartDetailsVideo from "../assets/tes-chart.mp4";
 import icon from "../assets/icon.png";
 import logLight from "../assets/log-light.png";
 import modelLight from "../assets/model-light.png";
-import regressionLight from "../assets/regression-light.gif";
 import gpuiComponent from "../assets/gpui-component.svg";
 import rustLogo from "../assets/rust.svg";
+import polarsLogo from "../assets/polars.svg";
 import Header, { Arrow, ContactLink } from "./components/Header";
 import { detailPages } from "./detailPages";
 
@@ -55,8 +40,8 @@ const features = [
     icon: Braces,
     number: "02",
     title: "公式脚本与批量处理",
-    text: "用 MATLAB 风格脚本筛选、计算和变换数据。调试好脚本后，可对多个 CSV 应用同一套处理步骤，并批量导出结果。",
-    tags: ["MATLAB 风格", "条件与循环", "批量导出"],
+    text: "用 MATLAB 风格脚本筛选、计算和变换数据。可对多个 CSV 应用同一套处理步骤，并批量导出结果。",
+    tags: ["MATLAB 风格", "脚本片段", "批量导出"],
   },
   {
     icon: Network,
@@ -69,15 +54,15 @@ const features = [
     icon: BarChart3,
     number: "04",
     title: "交互式实时图表",
-    text: "自研 Canvas 图表支持缩放、平移、图例控制、平滑、网格与绝对/相对值切换；界面 120fps 刷新。",
+    text: "图表支持超长序列、缩放、平移、图例控制、平滑、网格、绝对/相对值切换、数据点标注与图片导出。",
     tags: ["Canvas", "缩放/平移", "相对值"],
   },
   {
     icon: MessageSquare,
     number: "05",
-    title: "内置 AI Agent",
-    text: "在 TES 中用自然语言发起任务，让 Agent 协助分析原始数据、编辑处理脚本和比较建模结果。外部 Agent 和自动化脚本也可通过 tesctl 调用 TES。",
-    tags: ["对话操作", "脚本编辑", "模型对比"],
+    title: "AI Agent",
+    text: "用自然语言发起任务，让 Agent 协助分析原始数据、编辑处理脚本和比较建模结果。",
+    tags: ["AI", "脚本编辑", "模型对比"],
   },
   {
     icon: LayoutDashboard,
@@ -91,37 +76,37 @@ const features = [
 const showcaseData = {
   collect: {
     label: "数据采集",
-    title: "从设备接入到 CSV 记录，实时看见变化。",
-    text: "GT100 温度与 DL-EN1 位移在同一工作区实时刷新。定时采集、范围停留与 IO 触发覆盖不同实验节奏，开始记录后自动抑制系统休眠，并将结果持续写入 CSV。",
+    title: "从连接设备到 CSV 记录，实时看见变化。",
+    text: "温度与位移数据在同一工作区实时刷新。三种采样规则覆盖不同实验需求，开始记录后自动抑制系统休眠，并将结果持续写入 CSV。",
     screenshot: collectLight,
     color: "lime",
     facts: [
-      ["GT100 + DL-EN1", "设备接入"],
+      ["Saprkline", "迷你趋势图"],
       ["3 种", "采样模式"],
     ],
     badge: "LIVE · GT100 + DL-EN1",
   },
   analysis: {
     label: "数据分析",
-    title: "一份处理脚本，复用到多份 CSV。",
-    text: "用 MATLAB 风格脚本筛选、计算和转换数据，再用 plot 在独立图窗查看结果。可将同一份脚本批量应用到多个 CSV，并将处理结果导出到指定目录。",
+    title: "一份处理脚本，复用到一批实验数据。",
+    text: "用 MATLAB 风格脚本筛选、计算和转换数据，再用 plot 在独立图窗查看结果。可将同一份脚本批量应用到多个 CSV，并将数据导出到指定目录。",
     screenshot: analysisLight,
     color: "blue",
     facts: [
-      ["批量处理", "多文件执行与导出"],
-      ["MATLAB 风格", "公式语法"],
+      ["MATLAB", "公式语法"],
+      ["AI", "自然语言处理"],
     ],
-    badge: "FORMULA · READY",
+    badge: "FORMULA · BATCH",
   },
   model: {
     label: "误差建模",
-    title: "从测点关系到可验证的误差模型。",
-    text: "从多文件导入、聚类、相关性分析和 GA 测点筛选，到多元线性回归、Ridge 与 Lasso。可通过网格搜索自动选择正则化强度，用独立数据验证模型，并导出模型参数及拟合、验证指标。",
+    title: "从温度点筛选到可验证的误差模型。",
+    text: "聚类、相关性分析和二进制优化算法，到Ridge 与 Lasso 回归。用独立数据验证模型，并导出模型参数、拟合和验证指标。",
     screenshot: modelLight,
     color: "violet",
     facts: [
-      ["Ridge / Lasso", "正则化回归"],
-      ["网格搜索", "自动选择正则化强度"],
+      ["GA", "优化算法选择温度点"],
+      ["Elasticnet", "正则化回归"],
     ],
     badge: "MODEL · OPTIMIZED",
   },
@@ -132,7 +117,7 @@ const showcaseData = {
     screenshot: comLight,
     color: "orange",
     facts: [
-      ["HEX ↔ ASCII", "收发模式"],
+      ["HEX/ASCII", "收发模式"],
       ["8N1", "串口帧格式"],
     ],
     badge: "SERIAL · COM2",
@@ -140,7 +125,7 @@ const showcaseData = {
   log: {
     label: "日志查看",
     title: "让每条异常都带着上下文。",
-    text: "实时日志与历史日志统一浏览：当前日志每 500ms 增量刷新，历史文件按需加载；DEBUG/INFO/WARN/ERROR 四级筛选、暂停滚动和虚拟列表让定位更快。",
+    text: "实时日志与历史日志统一浏览：当前日志每 500ms 增量刷新，历史文件按需加载；四级筛选、暂停滚动和虚拟列表让定位更快。",
     screenshot: logLight,
     color: "red",
     facts: [
@@ -244,13 +229,13 @@ function ProductExplorer() {
         <div>
           <div className="kicker">LIVE PRODUCT TOUR</div>
           <h2>
-            不是一张截图。
+            不是独立的页面
             <br />
             <em>是一套完整工作台。</em>
           </h2>
         </div>
         <p>
-          从设备接入到模型评估，TES
+          从设备采集到模型评估，TES
           把采集、分析、建模与调试放在同一个上下文里。点击左侧页面，看看每个工作区如何衔接。
         </p>
       </div>
@@ -340,7 +325,7 @@ function App() {
       <main id="top">
         <section className="hero shell">
           <a className="pill" href="#product">
-            <span /> 为机床热误差实验而生 <Arrow />
+            <span /> 专注机床热误差 <Arrow />
           </a>
           <h1>
             让实验数据
@@ -348,10 +333,10 @@ function App() {
             <em>真正产生洞见</em>
           </h1>
           <p className="hero-copy">
-            TES（Thermal Error System）是面向温度与位移测量的热误差实验工作台，覆盖数据采集、处理、可视化和误差建模。内置 AI Agent，几乎所有实验操作都可通过自然语言对话完成。
+            TES（Thermal Error System）是面向温度与位移测量的热误差实验 AI 工作台，覆盖数据采集、处理、可视化和回归建模。
           </p>
           <div className="tech-highlight hero-tech">
-            <div className="tech-logos" aria-label="Rust 与 gpui-component">
+            <div className="tech-logos" aria-label="Rust、gpui-component 与 Polars">
               <img className="tech-logo rust-logo" src={rustLogo} alt="Rust" />
               <span className="tech-plus" aria-hidden="true">+</span>
               <img
@@ -359,31 +344,36 @@ function App() {
                 src={gpuiComponent}
                 alt="gpui-component"
               />
+              <span className="tech-plus" aria-hidden="true">+</span>
+              <img className="tech-logo" src={polarsLogo} alt="Polars" />
             </div>
             <div className="tech-highlight-copy">
               <span className="tech-label">
                 RUST +{" "}
                 <a href="https://gpui-kit.com" target="_blank" rel="noreferrer">
                   GPUI Kit <ArrowUpRight aria-hidden="true" />
+                </a>{" + "}
+                <a href="https://pola.rs/" target="_blank" rel="noreferrer">
+                  Polars <ArrowUpRight aria-hidden="true" />
                 </a>
               </span>
               <h3>系统级可靠性，桌面级流畅度。</h3>
               <p>
-                Rust 负责内存安全与并发，GPUI 驱动高密度数据界面。
+                Rust、GPUI、Polars 共同驱动高密度数据界面。
               </p>
             </div>
             <div className="tech-metrics">
               <span>
-                <b>0 GC</b>
-                <small>可预测内存</small>
+                <b>Rust</b>
+                <small>内存安全</small>
               </span>
               <span>
-                <b>GPU</b>
-                <small>原生桌面渲染</small>
+                <b>GPUI</b>
+                <small>GPU 加速渲染</small>
               </span>
               <span>
-                <b>AI Agent</b>
-                <small>自然语言操控</small>
+                <b>Polars</b>
+                <small>列式并行计算</small>
               </span>
             </div>
           </div>
@@ -405,8 +395,8 @@ function App() {
               <span>界面刷新</span>
             </li>
             <li>
-              <strong>内置 AI Agent</strong>
-              <span>从数据处理到模型对比</span>
+              <strong>AI Agent</strong>
+              <span>自然语言描述任务</span>
             </li>
             <li>
               <strong>跨平台</strong>
@@ -464,15 +454,15 @@ function App() {
                 贯穿实验始终。
               </h2>
               <p>
-                采集不是终点。TES
-                让原始信号、公式、图表和误差模型保持在同一个上下文里。
+                采集只是起点。TES
+                让原始信号、处理脚本、图表和误差模型保持在同一个上下文里。
               </p>
             </div>
           </div>
           <div className="showcase-list">
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">01 / 06</span>
+                <span className="showcase-no">01 / 05</span>
                 <p className="showcase-label">采集 <FlowArrow /> 分析</p>
                 <h3>
                   先把数据采对，
@@ -481,15 +471,14 @@ function App() {
                 </h3>
                 <p>
                   录制规则、实时曲线和数据表格共享同一份状态。停止记录后，CSV
-                  可直接进入分析工作台，减少中间搬运；目录监听、拖放和导出也保持在同一条数据流里。
+                  可直接进入分析工作台，减少中间搬运。
                 </p>
                 <MiniList>
-                  <span>三种采样模式：定时 / 范围 / IO</span>
                   <span>录制自动防止系统休眠</span>
-                  <span>可开启温度数值背景色，一眼找出温度较高的传感器通道</span>
-                  <span>快捷键与状态反馈，快速开始采集</span>
                   <span>sparkline 迷你趋势图，实时掌握变化</span>
-                  <span>查看数据摘要，将采集数据直接导入分析页</span>
+                  <span>三种采样模式：定时 / 范围 / IO</span>
+                  <span>结束显示数据摘要，可直接导入处理</span>
+                  <span>快捷键与状态反馈，快速开始采集</span>
                 </MiniList>
               </div>
               <figure>
@@ -506,7 +495,7 @@ function App() {
             </article>
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">02 / 06</span>
+                <span className="showcase-no">02 / 05</span>
                 <p className="showcase-label">原始数据 <FlowArrow /> 建模数据</p>
                 <h3>
                   公式即数据流，
@@ -514,13 +503,14 @@ function App() {
                   图表即反馈。
                 </h3>
                 <p>
-                  用 <code>data(行, 列)</code> 选择和修改数据，通过 <code>plot</code> 在独立图窗查看曲线。调试好处理脚本后，可以将它批量应用到多个 CSV，并把结果批量导出到指定目录。
+                  用 <code>data(行, 列)</code> 选择和修改数据，通过 <code>plot</code> 在独立图窗查看曲线，批量应用脚本。
                 </p>
                 <MiniList>
+                  <span>Dock 布局，随心组织</span>
                   <span>MATLAB 风格索引、矩阵运算与逻辑筛选</span>
                   <span>按关键字或执行结果查找历史，复用运行过的代码</span>
                   <span>将常用处理脚本保存为片段，按分类和标签管理</span>
-                  <span>20 步撤销栈，随时回到原始数据</span>
+                  <span>支持撤销栈，随时回到原始数据</span>
                 </MiniList>
               </div>
               <figure className="reverse-accent">
@@ -537,64 +527,7 @@ function App() {
             </article>
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">03 / 06</span>
-                <p className="showcase-label">编辑 <FlowArrow /> 执行</p>
-                <h3>
-                  公式随手写，
-                  <br />
-                  思路不被打断。
-                </h3>
-                <p>
-                  内置编辑器支持 MATLAB 风格的多行脚本，可用 <code>if</code> 分支和 <code>for</code>、<code>while</code> 循环编排处理步骤。支持矩阵与逐元素运算、逻辑索引、切片赋值和线性方程组求解，部分内置函数还可一次返回多个结果。
-                </p>
-                <MiniList>
-                  <span>内置聚合统计、差分、归一化和移动平滑函数</span>
-                  <span>智能补全变量、函数与列名，并提供语义高亮</span>
-                  <span>实时诊断输入错误，标记对应位置</span>
-                </MiniList>
-              </div>
-              <figure>
-                <img
-                  src={editorLight}
-                  alt="TES 公式编辑器的多行输入、自动补全、语义高亮与实时诊断演示"
-                />
-              </figure>
-            </article>
-            <article className="showcase shell">
-              <div className="showcase-copy">
-                <span className="showcase-no">04 / 06</span>
-                <p className="showcase-label">探索 <FlowArrow /> 可视化</p>
-                <h3>
-                  让每一条曲线，
-                  <br />
-                  都能被读懂。
-                </h3>
-                <p>
-                  相对值、平滑、缩放与图例控制，让复杂信号快速呈现出趋势和差异。
-                  自动降采样与交互式图例帮助你在长序列中聚焦关键变化。
-                </p>
-                <MiniList>
-                  <span>切换相对值对齐趋势，平滑处理减少噪声</span>
-                  <span>触控板缩放和平移，点击图例显示或隐藏曲线</span>
-                  <span>自动降采样，流畅浏览长序列</span>
-                  <span>标注关键数据点，将图表导出为图片</span>
-                </MiniList>
-              </div>
-              <figure>
-                <video
-                  src={chartDetailsVideo}
-                  aria-label="TES 图表数据详情演示"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                />
-              </figure>
-            </article>
-            <article className="showcase shell">
-              <div className="showcase-copy">
-                <span className="showcase-no">05 / 06</span>
+                <span className="showcase-no">03 / 05</span>
                 <p className="showcase-label">聚类 <FlowArrow /> 回归 <FlowArrow /> 验证</p>
                 <h3>
                   先找到关系，
@@ -602,7 +535,7 @@ function App() {
                   再建立模型。
                 </h3>
                 <p>
-                  用 FCM/KMeans 聚类和 Pearson、Spearman、灰色关联分析筛选测点，再选择多元线性回归、Ridge 或 Lasso 拟合模型。对 Ridge 和 Lasso，可通过网格搜索自动选择正则化强度 λ。
+                  用聚类和相关性算法分析筛选测点，再选择OLS、Ridge 或 Lasso 拟合模型。
                 </p>
                 <MiniList>
                   <span>FCM / KMeans 按通道行为识别测点组</span>
@@ -613,20 +546,25 @@ function App() {
                 </MiniList>
               </div>
               <figure className="reverse-accent">
-                <img
-                  src={regressionLight}
-                  alt="TES 误差建模页的聚类、线性回归、验证集评估与模型参数微调演示"
+                <video
+                    src={modelDemoVideo}
+                    aria-label="TES 建模分析页演示"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
                 />
               </figure>
             </article>
             <article className="showcase shell">
               <div className="showcase-copy">
-                <span className="showcase-no">06 / 06</span>
-                <p className="showcase-label">内置 AI Agent</p>
+                <span className="showcase-no">04 / 05</span>
+                <p className="showcase-label">AI Agent</p>
                 <h3>
-                  说出实验目标，
+                  AI 原生支持，
                   <br />
-                  让 AI Agent 协助操作。
+                  辅助处理分析。
                 </h3>
                 <p>
                   在 TES 中用自然语言发起任务。AI Agent 可调用应用工具，在对话中反馈执行进度与结果。
@@ -635,12 +573,44 @@ function App() {
                   <span>分析原始数据，按问题选取测量列并绘图查看趋势</span>
                   <span>编写和修改数据处理脚本，协助完成清洗和转换</span>
                   <span>解读和比较建模结果，整理拟合与验证指标的差异</span>
+                  <span>另有独立tesctl.exe供外部Agent或自动化脚本调用</span>
                 </MiniList>
               </div>
               <figure>
                 <video
                   src={agentAnalysisVideo}
                   aria-label="TES 内置 AI Agent 分析演示"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                />
+              </figure>
+            </article>
+                        <article className="showcase shell">
+              <div className="showcase-copy">
+                <span className="showcase-no">05 / 05</span>
+                <p className="showcase-label">TES Chart</p>
+                <h3>
+                  每一处细节，
+                  <br />
+                  图中都可见。
+                </h3>
+                <p>
+                  发现曲线突变时，放大对应时段，移动光标对比同一时刻各测点的读数，看看哪些通道也出现了波动。
+                </p>
+                <MiniList>
+                  <span>点击图例隐藏无关曲线，聚焦要对比的测点</span>
+                  <span>标注峰值和拐点，保留关键读数</span>
+                  <span>设置坐标轴名称和单位，将当前视图导出为 SVG</span>
+                  <span>触控板手势、键盘导航、自由选区缩放统统支持</span>
+                </MiniList>
+              </div>
+              <figure>
+                <video
+                  src={chartDetailsVideo}
+                  aria-label="TES Chart 图表数据详情演示"
                   autoPlay
                   loop
                   muted
